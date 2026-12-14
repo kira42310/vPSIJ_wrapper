@@ -125,6 +125,9 @@ with open( '{ result_path }', 'wb' ) as res_file:
   def remote_submit_python( self ):
     raise Exception( 'Under Development' )
 
+  def wait( self, timeout: Optional[ timedelta ] = None ):
+    return self.executor.wait( timeout = timeout )
+
   def wait_for_results( self, result_path ):
     status = self.executor.wait()
     return self.load_results( result_path )
