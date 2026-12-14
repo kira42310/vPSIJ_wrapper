@@ -7,7 +7,7 @@ authors = [
     { email = "soratouch@hotmail.com" }
 ]
 requires-python = ">=3.8"
-dependencies = [ 'cloudpickle' ]
+dependencies = [ 'cloudpickle', 'vPSIJ' ]
 
 [build-system]
 requires = ["uv_build>=0.6.8"]
@@ -16,3 +16,6 @@ build-backend = "uv_build"
 [tool.uv.build-backend]
 module-name = "vPSIJ_wrapper"
 module-root = ""
+
+[tool.uv.sources]
+vPSIJ = { git = "https://github.com/kira42310/vPSIJ.git" }
