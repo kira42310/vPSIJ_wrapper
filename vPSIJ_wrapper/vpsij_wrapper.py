@@ -10,11 +10,12 @@ class vPSIJ_wrapper:
 
   def __init__( self, sche, 
       work_directory: Optional[ Path ] = None,
-      spec: Optional[ dict[ str, object ] ] = None
+      spec: Optional[ dict[ str, object ] ] = None,
+      rpc: bool = True
       #keep_files: Optional[ bool ] = False 
     ):
     self.job = vPSIJ.Job( sche, work_directory = work_directory )
-    self.executor = vPSIJ.Executor( self.job )
+    self.executor = vPSIJ.Executor( self.job, rpc = rpc )
     if spec != None:
       self.job.spec = vPSIJ.job_spec( **spec )
 
@@ -84,7 +85,6 @@ with open( '{ result_path }', 'wb' ) as res_file:
     callback_address: Literal[ 'hostname', 'ip', 'custom' ] = 'hostname',
     custom_callback_address: Optional[ str ] = None,
     custom_callback_port: Optional[ str ] = None,
-    updater_ssh_user_address: Optional[ str ] = None
     ):
 
     base_dir = self.job.work_directory
@@ -116,14 +116,16 @@ with open( '{ result_path }', 'wb' ) as res_file:
       secure_channel = secure_channel,
       callback_address = callback_address,
       custom_callback_address = custom_callback_address,
-      custom_callback_port = custom_callback_port,
-      updater_ssh_user_address = updater_ssh_user_address
+      custom_callback_port = custom_callback_port
     )
 
     return { 'id': job_id, 'result_path': result_path }
 
   def remote_submit_python( self ):
     raise Exception( 'Under Development' )
+
+  def set_executor_RPC( self, enable: bool ):
+    self.executor.set_RPC( enable )
 
   def wait( self, timeout: Optional[ timedelta ] = None ):
     return self.executor.wait( timeout = timeout )
