@@ -77,6 +77,27 @@ with open( '{ result_path }', 'wb' ) as res_file:
     del tmp[ 'self' ]
     self.job.spec = vPSIJ.job_spec( **tmp )
 
+  def set_job_spec( self, 
+    spec: Optional[ dict[ str, object ] ] = None
+		):
+    self.job.spec = vPSIJ.job_spec( **spec )
+	
+  def submit( self,
+    secure_channel = False,
+    callback_address: Literal[ 'hostname', 'ip', 'custom' ] = 'hostname',
+    custom_callback_address: Optional[ str ] = None,
+    custom_callback_port: Optional[ str ] = None
+	  ):
+
+    self.executor.submit(
+      secure_channel = secure_channel,
+      callback_address = callback_address,
+      custom_callback_address = custom_callback_address,
+      custom_callback_port = custom_callback_port
+    )
+
+    return { 'id': self.job.id, 'result_path': None }
+
   def submit_python( self,
     func_obj,
     args: list[ object ] = [],
